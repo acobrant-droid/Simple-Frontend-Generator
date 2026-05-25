@@ -54,6 +54,7 @@ __pycache__/
 test_api.bat
 
 ### Local docs ###
-docs/
+docs/*
+!docs/images/
 AGENTS.md
 LangChain4j*.md
