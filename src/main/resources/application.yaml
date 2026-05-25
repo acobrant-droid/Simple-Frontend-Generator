@@ -1,0 +1,89 @@
+spring:
+  #session设置
+  session:
+    store-type: redis 
+    #session 30天过期
+    timeout: 2592000
+  server:
+    port: 8123
+    servlet:
+      context-path: /api
+      #cookie 30天过期
+      session:
+        cookie:
+          max-age: 2592000
+  application:
+    name: ccy_ai
+  profiles:
+    active: local
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 30MB
+
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+
+springdoc:
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.ccyv1.ccy_ai.controller
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# ===== 图片采集 =====
+image:
+  collection:
+    # 每种类型（内容图/插画/架构图）最多注入 prompt 几张
+    max-per-category: 10
+    # 总共最多注入 prompt 几张
+    max-total: 40
+    # 图片采集并发超时（秒）
+    timeout-seconds: 30
+
+pexels:
+  # Pexels API 地址
+  api-url: https://api.pexels.com/v1/search
+  # 每次搜索返回多少张图片
+  search-count: 5
+
+undraw:
+  # Undraw 插画 API 地址（含 Next.js 构建哈希，可能需更新）
+  api-url: https://undraw.co/_next/data/mMWmJSt23qpgo8cLTD_pB/search/%s.json?term=%s
+  # 每次搜索返回多少张插画
+  search-count: 5
+  # HTTP 请求超时（毫秒）
+  timeout-millis: 10000
+
+# ===== RAG 设计检索 =====
+rag:
+  index:
+    # Embedding 向量维度（text-embedding-v3 = 1024）
+    vector-dim: 1024
+    # 写入 Qdrant 时每批多少条
+    batch-size: 10
+    # Embed 时截取文档的前 N 个字符（节省 API 费用）
+    max-embed-text-length: 3000
+    # Qdrant 写入超时（毫秒）
+    timeout-millis: 60000
+  retrieval:
+    # 向量搜索返回 top N 个结果
+    top-k: 2
+    # 最低相似度阈值（0~1），低于此分数的结果会被过滤
+    min-score: 0.5
+    # Qdrant 搜索超时（毫秒）
+    timeout-millis: 10000
+  design:
+    # 每个匹配到的设计规范最多注入 prompt 多少个字符
+    max-brief-chars: 500
+
+qdrant:
+  host: localhost
+  port: 6333
+  collection-name: design-md

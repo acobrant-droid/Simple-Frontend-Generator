@@ -1,0 +1,477 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Fira+Code:wght@300;400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --diroy-bg-deep: #060b14;
+  --diroy-bg-panel: #0a1020;
+  --diroy-bg-card: rgba(10, 20, 40, 0.7);
+  --diroy-cyan: #00e5ff;
+  --diroy-purple: #b366ff;
+  --diroy-green: #00ff88;
+  --diroy-pink: #ff3377;
+  --diroy-gold: #ffcc00;
+  --diroy-text: #e0e6f0;
+  --diroy-text-dim: #6b7b94;
+  --diroy-border: rgba(0, 229, 255, 0.15);
+  --diroy-border-glow: rgba(0, 229, 255, 0.4);
+  --diroy-glass-bg: rgba(10, 20, 40, 0.6);
+  --diroy-glass-border: rgba(0, 229, 255, 0.12);
+  --diroy-glow-cyan: 0 0 12px rgba(0, 229, 255, 0.4), 0 0 40px rgba(0, 229, 255, 0.15);
+  --diroy-glow-purple: 0 0 12px rgba(179, 102, 255, 0.4), 0 0 40px rgba(179, 102, 255, 0.15);
+  --diroy-glow-green: 0 0 12px rgba(0, 255, 136, 0.4), 0 0 40px rgba(0, 255, 136, 0.15);
+  --diroy-font-display: 'Orbitron', sans-serif;
+  --diroy-font-mono: 'Fira Code', monospace;
+  --diroy-font-body: 'Fira Sans', system-ui, sans-serif;
+  --diroy-radius: 2px;
+  --diroy-radius-lg: 4px;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--diroy-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background: var(--diroy-bg-deep);
+  color: var(--diroy-text);
+  color-scheme: dark;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 1200px 600px at 20% 0%, rgba(0, 229, 255, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 900px 500px at 80% 100%, rgba(179, 102, 255, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 400px at 50% 50%, rgba(0, 255, 136, 0.03) 0%, transparent 70%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(rgba(179, 102, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(179, 102, 255, 0.015) 1px, transparent 1px);
+  background-size:
+    80px 80px,
+    80px 80px,
+    16px 16px,
+    16px 16px;
+  pointer-events: none;
+  animation: gridDrift 30s linear infinite;
+}
+
+@keyframes gridDrift {
+  0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 80px 80px, 80px 80px, 16px 16px, 16px 16px; }
+}
+
+/* ===== Glitch Effect ===== */
+.cyber-glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.cyber-glitch::before,
+.cyber-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.cyber-glitch:hover::before {
+  animation: glitchTop 0.3s ease forwards;
+  color: var(--diroy-cyan);
+}
+
+.cyber-glitch:hover::after {
+  animation: glitchBottom 0.3s ease forwards;
+  color: var(--diroy-pink);
+}
+
+@keyframes glitchTop {
+  0% { opacity: 1; clip-path: inset(0 0 80% 0); transform: translate(0); }
+  20% { transform: translate(-3px, 2px); }
+  40% { transform: translate(3px, -1px); }
+  60% { transform: translate(-1px, 1px); }
+  80% { transform: translate(2px, -2px); }
+  100% { opacity: 1; clip-path: inset(20% 0 60% 0); transform: translate(-2px, 0); }
+}
+
+@keyframes glitchBottom {
+  0% { opacity: 1; clip-path: inset(80% 0 0 0); transform: translate(0); }
+  20% { transform: translate(3px, -2px); }
+  40% { transform: translate(-2px, 1px); }
+  60% { transform: translate(1px, -1px); }
+  80% { transform: translate(-3px, 2px); }
+  100% { opacity: 1; clip-path: inset(40% 0 20% 0); transform: translate(2px, 0); }
+}
+
+@keyframes glitchFlash {
+  0%, 90%, 100% { opacity: 1; }
+  91% { opacity: 0.6; }
+  92% { opacity: 0.85; }
+  93% { opacity: 0.5; }
+  94% { opacity: 1; }
+}
+
+/* ===== Scanlines Overlay ===== */
+.scanlines {
+  position: relative;
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 229, 255, 0.02) 2px,
+    rgba(0, 229, 255, 0.02) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ===== Neon Glow ===== */
+.neon-text-cyan {
+  color: var(--diroy-cyan);
+  text-shadow: var(--diroy-glow-cyan);
+}
+
+.neon-text-purple {
+  color: var(--diroy-purple);
+  text-shadow: var(--diroy-glow-purple);
+}
+
+.neon-text-green {
+  color: var(--diroy-green);
+  text-shadow: var(--diroy-glow-green);
+}
+
+.neon-border-cyan {
+  box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.3), var(--diroy-glow-cyan);
+}
+
+.neon-border-glow {
+  box-shadow: 0 0 0 1px var(--diroy-border-glow);
+}
+
+/* ===== HUD Scan Reveal ===== */
+.hud-reveal {
+  animation: hudScanIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes hudScanIn {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  60% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0.9;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes hudFadeIn {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Input Neon Focus ===== */
+.input-neon:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.5), 0 0 16px rgba(0, 229, 255, 0.2) !important;
+  border-color: rgba(0, 229, 255, 0.6) !important;
+}
+
+/* ===== Sci-Fi Beveled Button ===== */
+.btn-cyber {
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: all 0.25s ease;
+}
+
+.btn-cyber::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(0, 229, 255, 0.15) 45%,
+    rgba(0, 229, 255, 0.3) 50%,
+    rgba(0, 229, 255, 0.15) 55%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-cyber:hover::after {
+  transform: translateX(100%);
+}
+
+/* ===== Glass Panel ===== */
+.glass-panel {
+  background: var(--diroy-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--diroy-glass-border);
+}
+
+/* ===== Tech Corner ===== */
+.tech-corners {
+  position: relative;
+}
+
+.tech-corners::before,
+.tech-corners::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.tech-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--diroy-cyan);
+  border-left: 2px solid var(--diroy-cyan);
+}
+
+.tech-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--diroy-cyan);
+  border-right: 2px solid var(--diroy-cyan);
+}
+
+/* ===== Decorative Tech Bracket ===== */
+.tech-bracket::before {
+  content: '[ ';
+  color: var(--diroy-cyan);
+  opacity: 0.4;
+}
+
+.tech-bracket::after {
+  content: ' ]';
+  color: var(--diroy-cyan);
+  opacity: 0.4;
+}
+
+/* ===== Pulse Ring ===== */
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  animation: pulseExpand 2s ease-out infinite;
+}
+
+@keyframes pulseExpand {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.08); opacity: 0; }
+}
+
+/* ===== Preference: Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; }
+  .cyber-glitch::before,
+  .cyber-glitch::after { animation: none; }
+  .hud-reveal { animation: none; clip-path: none; opacity: 1; }
+  .btn-cyber::after { display: none; }
+  .pulse-ring::before { animation: none; }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--diroy-bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.4);
+}
+
+/* ===== Spin Override: Terminal Cursor ===== */
+.ant-spin-dot {
+  display: none !important;
+}
+
+.ant-spin-spinning {
+  min-height: 24px;
+}
+
+.ant-spin {
+  position: relative;
+}
+
+.ant-spin::before {
+  content: '_';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--diroy-font-mono);
+  font-size: 14px;
+  color: var(--diroy-green);
+  letter-spacing: 0.06em;
+  animation: spinBlink 0.6s step-end infinite;
+}
+
+/* Direct spin-term cursor replacement */
+.spin-term {
+  font-family: var(--diroy-font-mono);
+  font-size: 14px;
+  color: var(--diroy-green);
+  text-shadow: 0 0 6px rgba(0, 255, 136, 0.4);
+  animation: spinBlink 0.6s step-end infinite;
+  display: inline-block;
+  line-height: 1;
+}
+
+.spin-term-lg {
+  font-size: 24px;
+}
+
+@keyframes spinBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ===== Cyber Message: Success — Typewriter ===== */
+.cyber-msg-success .ant-message-notice-content {
+  font-family: var(--diroy-font-mono);
+  font-size: 12px;
+  color: var(--diroy-green);
+  background: rgba(0, 255, 136, 0.08);
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  letter-spacing: 0.04em;
+  animation: typeIn 0.5s steps(20) forwards;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@keyframes typeIn {
+  0% { max-width: 0; }
+  100% { max-width: 500px; }
+}
+
+/* ===== Cyber Message: Error — Glitch Shake + Neon ===== */
+.cyber-msg-error .ant-message-notice-content {
+  font-family: var(--diroy-font-mono);
+  font-size: 12px;
+  color: var(--diroy-pink);
+  background: rgba(255, 51, 119, 0.1);
+  border: 1px solid rgba(255, 51, 119, 0.4);
+  box-shadow: 0 0 20px rgba(255, 51, 119, 0.15);
+  animation: glitchShake 0.35s ease, errPulse 0.2s 2;
+  letter-spacing: 0.04em;
+}
+
+@keyframes glitchShake {
+  0%   { transform: translate(0); }
+  8%   { transform: translate(-8px, 3px) skewX(-3deg); }
+  16%  { transform: translate(7px, -2px) skewX(3deg); }
+  24%  { transform: translate(-5px, 2px) skewX(-2deg); }
+  32%  { transform: translate(6px, -3px); }
+  40%  { transform: translate(-3px, 1px); }
+  48%  { transform: translate(4px, -1px) skewX(1deg); }
+  56%  { transform: translate(0); }
+  100% { transform: translate(0); }
+}
+
+@keyframes errPulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(255, 51, 119, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(255, 51, 119, 0.45); }
+}
+
+/* ===== Cyber Message: Warning — Gold Terminal ===== */
+.cyber-msg-warning .ant-message-notice-content {
+  font-family: var(--diroy-font-mono);
+  font-size: 12px;
+  color: var(--diroy-gold);
+  background: rgba(255, 204, 0, 0.08);
+  border: 1px solid rgba(255, 204, 0, 0.2);
+  letter-spacing: 0.04em;
+}
+
+/* ===== Cyber Message: Info — Cyan Terminal ===== */
+.cyber-msg-info .ant-message-notice-content {
+  font-family: var(--diroy-font-mono);
+  font-size: 12px;
+  color: var(--diroy-cyan);
+  background: rgba(0, 229, 255, 0.06);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  letter-spacing: 0.04em;
+}
+
+/* Patch: hide default icon to keep terminal purity */
+.cyber-msg-success .ant-message-notice-content .anticon,
+.cyber-msg-error .ant-message-notice-content .anticon,
+.cyber-msg-warning .ant-message-notice-content .anticon,
+.cyber-msg-info .ant-message-notice-content .anticon {
+  display: none;
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .cyber-msg-error .ant-message-notice-content {
+    animation: none;
+  }
+  .cyber-msg-success .ant-message-notice-content {
+    animation: none;
+    max-width: none;
+    overflow: visible;
+  }
+  .vf-track { transition: none; }
+}
