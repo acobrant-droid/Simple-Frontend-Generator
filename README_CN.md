@@ -67,9 +67,11 @@ AI Agent 能够自主规划、读取、写入、修改项目文件 — 用户只
 
 ## 项目截图
 
-| 登录 | 首页 | 生成运行 |
-|------|------|----------|
-| ![登录](docs/images/Login%20Page.png) | ![首页](docs/images/Home%20Page.png) | ![生成](docs/images/Run%20Page.png) |
+![登录](docs/images/Login%20Page.png)
+
+![首页](docs/images/Home%20Page.png)
+
+![生成运行](docs/images/Run%20Page.png)
 
 ---
 

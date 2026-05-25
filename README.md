@@ -67,9 +67,11 @@ User Prompt → Embedding (text-embedding-v3, 1024-dim)
 
 ## Screenshots
 
-| Login | Home | Generation |
-|-------|------|------------|
-| ![Login](docs/images/Login%20Page.png) | ![Home](docs/images/Home%20Page.png) | ![Generation](docs/images/Run%20Page.png) |
+![Login](docs/images/Login%20Page.png)
+
+![Home](docs/images/Home%20Page.png)
+
+![Generation](docs/images/Run%20Page.png)
 
 ---
 
